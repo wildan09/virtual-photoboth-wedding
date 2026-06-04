@@ -21,10 +21,10 @@
           <button 
             v-if="isKameraAktif"
             @click="switchCamera" 
-            class="absolute top-4 right-4 z-30 bg-[#1C1917]/60 hover:bg-[#1C1917]/80 text-[#FDFAF5] p-2.5 rounded-full transition-colors flex items-center justify-center shadow-md backdrop-blur-xs active:scale-95"
+            class="absolute top-4 right-4 z-30 bg-[#FDFAF5] hover:bg-[#E2DDD6] text-[#7C3D20] p-2.5 rounded-full transition-all flex items-center justify-center shadow-lg active:scale-90 border border-[#E2DDD6]"
             title="Ganti Posisi Kamera"
           >
-            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
             </svg>
           </button>
