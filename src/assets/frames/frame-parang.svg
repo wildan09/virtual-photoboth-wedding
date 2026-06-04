@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect x="8" y="8" width="384" height="384" stroke="#7C3D20" stroke-width="1.5" opacity="0.3" />
+  
+  <!-- Diagonal Parang Pattern Top Border -->
+  <g stroke="#7C3D20" stroke-width="2" opacity="0.7">
+    <line x1="20" y1="8" x2="12" y2="16" />
+    <line x1="40" y1="8" x2="32" y2="16" />
+    <line x1="60" y1="8" x2="52" y2="16" />
+    <line x1="80" y1="8" x2="72" y2="16" />
+    <line x1="100" y1="8" x2="92" y2="16" />
+    <line x1="380" y1="8" x2="372" y2="16" />
+    <line x1="360" y1="8" x2="352" y2="16" />
+    <line x1="340" y1="8" x2="332" y2="16" />
+  </g>
+
+  <!-- Diagonal Parang Pattern Bottom Border -->
+  <g stroke="#7C3D20" stroke-width="2" opacity="0.7">
+    <line x1="20" y1="392" x2="12" y2="384" />
+    <line x1="40" y1="392" x2="32" y2="384" />
+    <line x1="60" y1="392" x2="52" y2="384" />
+    <line x1="80" y1="392" x2="72" y2="384" />
+    <line x1="380" y1="392" x2="372" y2="384" />
+    <line x1="360" y1="392" x2="352" y2="384" />
+  </g>
+</svg>

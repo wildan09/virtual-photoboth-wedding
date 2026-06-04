@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg:          #F5F0E8;
+  --color-surface:     #FDFAF5;
+  --color-ink:         #1C1917;
+  --color-ink-muted:   #57534E;
+  --color-ink-faint:   #A8A29E;
+  --color-border:      #E2DDD6;
+  --color-accent:      #7C3D20;
+  --color-accent-soft: #F3E8E0;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.polaroid {
+  background: #FDFAF5;
+  padding: 16px 16px 48px 16px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.06), 0 12px 40px rgba(0,0,0,0.10);
+  transform: rotate(-1.5deg);
+  transition: transform 0.3s ease;
+  max-width: 320px;
+}
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  filter: sepia(8%) contrast(1.02);
+}
+.polaroid-caption {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: #57534E;
+  margin-top: 12px;
+  text-align: center;
+}
+
+/* Vue page transition */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
