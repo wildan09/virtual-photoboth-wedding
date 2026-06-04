@@ -43,13 +43,25 @@
         <div class="grid grid-cols-2 gap-4 mt-2">
           <button 
             @click="toggleCamera" 
-            class="border border-[#E2DDD6] py-3 font-['Josefin_Sans'] text-[10px] tracking-widest uppercase text-[#1C1917] hover:bg-[#FDFAF5] transition-colors"
+            class="border border-[#E2DDD6] py-3 font-['Josefin_Sans'] text-[10px] tracking-widest uppercase text-[#1C1917] hover:bg-[#FDFAF5] transition-colors flex items-center justify-center gap-1.5"
           >
+            <!-- Camera off icon -->
+            <svg v-if="isKameraAktif" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+            </svg>
+            <!-- Camera on icon -->
+            <svg v-else class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" />
+            </svg>
             {{ isKameraAktif ? 'Tutup Kamera' : 'Buka Kamera' }}
           </button>
           
           <!-- Upload fallback -->
-          <label class="border border-[#E2DDD6] py-3 font-['Josefin_Sans'] text-[10px] tracking-widest uppercase text-[#1C1917] hover:bg-[#FDFAF5] transition-colors text-center cursor-pointer">
+          <label class="border border-[#E2DDD6] py-3 font-['Josefin_Sans'] text-[10px] tracking-widest uppercase text-[#1C1917] hover:bg-[#FDFAF5] transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+            </svg>
             Upload File
             <input type="file" accept="image/*" class="hidden" @change="handleUpload" />
           </label>
@@ -58,8 +70,12 @@
         <button 
           v-if="isKameraAktif"
           @click="capture" 
-          class="bg-[#7C3D20] text-white py-4 font-['Josefin_Sans'] text-xs tracking-[0.2em] uppercase mt-4 hover:bg-[#5C2D14] transition-all transform hover:scale-[0.98]"
+          class="bg-[#7C3D20] text-white py-4 font-['Josefin_Sans'] text-xs tracking-[0.2em] uppercase mt-4 hover:bg-[#5C2D14] transition-all transform hover:scale-[0.98] flex items-center justify-center gap-2"
         >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <circle cx="12" cy="12" r="6" fill="currentColor" />
+          </svg>
           Jepret!
         </button>
 
