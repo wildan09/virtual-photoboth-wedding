@@ -4,11 +4,17 @@ export function useCamera() {
   const stream = ref(null)
   const isKameraAktif = ref(false)
   const videoElement = ref(null)
+  const facingMode = ref('user') // Default to front (user) camera
 
   async function startCamera(videoRef) {
     try {
+      // Stop existing stream before starting a new one
+      if (stream.value) {
+        stopCamera()
+      }
+
       const mediaStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'environment' },
+        video: { facingMode: facingMode.value },
         audio: false
       })
       stream.value = mediaStream
@@ -27,6 +33,14 @@ export function useCamera() {
       stream.value = null
       isKameraAktif.value = false
     }
+  }
+
+  async function switchCamera() {
+    if (!isKameraAktif.value || !videoElement.value) return
+    
+    // Toggle facingMode between user and environment
+    facingMode.value = facingMode.value === 'user' ? 'environment' : 'user'
+    await startCamera(videoElement.value)
   }
 
   function takePhoto() {
@@ -49,5 +63,5 @@ export function useCamera() {
     return canvas.toDataURL('image/jpeg', 0.9)
   }
 
-  return { startCamera, stopCamera, takePhoto, isKameraAktif }
+  return { startCamera, stopCamera, takePhoto, switchCamera, isKameraAktif, facingMode }
 }

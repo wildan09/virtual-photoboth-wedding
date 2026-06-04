@@ -17,6 +17,18 @@
           
           <video v-show="isKameraAktif" ref="videoRef" autoplay playsinline class="w-full h-full object-cover"></video>
           
+          <!-- Switch/Flip Camera Button (Floating in top-right corner) -->
+          <button 
+            v-if="isKameraAktif"
+            @click="switchCamera" 
+            class="absolute top-4 right-4 z-30 bg-[#1C1917]/60 hover:bg-[#1C1917]/80 text-[#FDFAF5] p-2.5 rounded-full transition-colors flex items-center justify-center shadow-md backdrop-blur-xs active:scale-95"
+            title="Ganti Posisi Kamera"
+          >
+            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+            </svg>
+          </button>
+          
           <!-- Flash overlay -->
           <div v-if="flash" class="absolute inset-0 bg-white z-20 transition-opacity duration-200" :class="flash ? 'opacity-100' : 'opacity-0'"></div>
           
@@ -64,7 +76,7 @@ import { usePhotoboothStore } from '../stores/photobooth'
 
 const router = useRouter()
 const store = usePhotoboothStore()
-const { startCamera, stopCamera, takePhoto, isKameraAktif } = useCamera()
+const { startCamera, stopCamera, takePhoto, switchCamera, isKameraAktif } = useCamera()
 
 const videoRef = ref(null)
 const flash = ref(false)
